@@ -1,0 +1,10 @@
+{
+  "name": "wavefront",
+  "version": "1.0.0",
+  "description": "Plan, write, check and publish content for your site, and read its search and AI-answer data.",
+  "mcpServers": {
+    "wavefront": {
+      "httpUrl": "https://getwavefront.com/mcp"
+    }
+  }
+}

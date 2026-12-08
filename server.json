@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.getwavefront/wavefront",
+  "title": "Wavefront",
+  "description": "Plan, write, check and publish site content, and read its search and AI-answer data.",
+  "version": "1.0.0",
+  "websiteUrl": "https://getwavefront.com",
+  "repository": {
+    "url": "https://github.com/AdwaveInc/wavefront-plugins",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/AdwaveInc/wavefront-plugins/main/assets/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://getwavefront.com/mcp"
+    }
+  ]
+}
