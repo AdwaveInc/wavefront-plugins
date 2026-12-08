@@ -1,0 +1,39 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "wavefront",
+  "version": "1.0.0",
+  "description": "Plan, write, check and publish content for your site, and read its search and AI-answer data.",
+  "author": {
+    "name": "Adwave",
+    "email": "support@adwave.com",
+    "url": "https://getwavefront.com"
+  },
+  "homepage": "https://getwavefront.com",
+  "repository": "https://github.com/AdwaveInc/wavefront-plugins",
+  "license": "MIT",
+  "keywords": ["wavefront","content","seo","blog","publishing","content-calendar","search-console","ai-visibility","wordpress","mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Wavefront",
+        "shortDescription": "Plan, write and publish posts",
+        "longDescription": "Wavefront plans, writes, checks and publishes content for your site. Your agent can read the content calendar, ask the strategist to change the plan, draft posts and one-off articles, answer a draft's questions, ask for revisions, and send approved work to WordPress, Webflow, a Git repository or another destination. It also reads your Search Console and Bing results and how often AI answers cite your site, and lists what Wavefront suggests doing next. Every draft goes through Wavefront's fact and quality checks, and approval stays with you: the agent asks before it spends anything, publishes or approves. Sign in with your Wavefront account; your plans, drafts and data stay in your workspace.",
+        "developerName": "Adwave",
+        "category": "Productivity",
+        "capabilities": ["Read", "Write"],
+        "websiteURL": "https://getwavefront.com",
+        "supportURL": "https://getwavefront.com/help",
+        "privacyPolicyURL": "https://getwavefront.com/privacy",
+        "termsOfServiceURL": "https://getwavefront.com/terms",
+        "defaultPrompt": [
+          "What's on the content calendar for the next two weeks, and what's drafted?",
+          "Which drafts are waiting for my review? Give me the links.",
+          "What did Search Console show this month, and what does Wavefront suggest?"
+        ],
+        "brandColor": "#3B5BFD",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}

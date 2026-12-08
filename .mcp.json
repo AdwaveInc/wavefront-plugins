@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "wavefront": {
+      "type": "http",
+      "url": "https://getwavefront.com/mcp"
+    }
+  }
+}

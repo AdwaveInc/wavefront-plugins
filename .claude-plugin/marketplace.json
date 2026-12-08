@@ -1,0 +1,21 @@
+{
+  "name": "wavefront",
+  "owner": {
+    "name": "Adwave",
+    "email": "support@adwave.com"
+  },
+  "metadata": {
+    "description": "Wavefront's plugin: content planning, drafting, review and publishing."
+  },
+  "plugins": [
+    {
+      "name": "wavefront",
+      "source": "./",
+      "description": "Plan, write, check and publish content for your site, and read its search and AI-answer data.",
+      "version": "1.0.0",
+      "category": "productivity",
+      "homepage": "https://getwavefront.com",
+      "keywords": ["wavefront","content","seo","blog","publishing","content-calendar","search-console","ai-visibility","wordpress","mcp"]
+    }
+  ]
+}

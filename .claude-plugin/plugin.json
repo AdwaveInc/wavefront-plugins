@@ -1,0 +1,20 @@
+{
+  "name": "wavefront",
+  "displayName": "Wavefront",
+  "version": "1.0.0",
+  "description": "Plan, write, check and publish content for your site, and read its search and AI-answer data.",
+  "author": {
+    "name": "Adwave",
+    "email": "support@adwave.com",
+    "url": "https://getwavefront.com"
+  },
+  "homepage": "https://getwavefront.com",
+  "repository": "https://github.com/AdwaveInc/wavefront-plugins",
+  "license": "MIT",
+  "keywords": ["wavefront","content","seo","blog","publishing","content-calendar","search-console","ai-visibility","wordpress","mcp"],
+  "icon": "./assets/logo.png",
+  "documentationUrl": "https://getwavefront.com/docs/mcp",
+  "supportUrl": "https://getwavefront.com/help",
+  "privacyPolicyUrl": "https://getwavefront.com/privacy",
+  "termsOfServiceUrl": "https://getwavefront.com/terms"
+}
