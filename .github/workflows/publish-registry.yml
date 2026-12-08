@@ -2,21 +2,29 @@ name: Publish to the MCP Registry
 
 # Publishes server.json as com.getwavefront/wavefront. The namespace is proven by the public key
 # that https://getwavefront.com/.well-known/mcp-registry-auth serves; the matching ed25519 seed
-# (hex) is the MCP_REGISTRY_PRIVATE_KEY secret.
+# (hex) is the MCP_REGISTRY_PRIVATE_KEY secret. Runs only on a v* tag, so no branch can publish.
 on:
-  workflow_dispatch:
   push:
     tags: ["v*"]
 
+permissions:
+  contents: read
+
 jobs:
   publish:
+    if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubicloud-standard-2
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Download mcp-publisher v1.8.5 and check its checksum
+        run: |
+          curl -sfLo mcp-publisher.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.5/mcp-publisher_linux_amd64.tar.gz"
+          # SHA-256 from the release's registry_1.8.5_checksums.txt.
+          echo "2d151ac57275c9a6684d9d22b1cba81058bab195ea0a162e8fce3c6a5ec32812  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
       - env:
           MCP_REGISTRY_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: |
-          curl -sfL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.5/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
           ./mcp-publisher login http --domain getwavefront.com --private-key "$MCP_REGISTRY_PRIVATE_KEY"
           ./mcp-publisher publish

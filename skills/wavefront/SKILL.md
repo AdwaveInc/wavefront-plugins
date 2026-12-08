@@ -2,7 +2,7 @@
 name: wavefront
 description: Plan, draft, review and publish a website's content with Wavefront, and read its Search Console, Bing and AI-answer data. Use it when the user asks about their content calendar, content plan or strategy, blog posts or articles to write or refresh, drafts waiting for review, publishing or scheduling a post, how their pages rank or get cited in AI answers, or what Wavefront suggests doing next.
 license: MIT
-compatibility: Needs the Wavefront MCP server (https://getwavefront.com/mcp, OAuth sign-in) or a Wavefront workspace API key.
+compatibility: Needs Wavefront's MCP server (https://getwavefront.com/mcp, OAuth sign-in) or a Wavefront workspace API key.
 metadata:
   version: "1.0.0"
   homepage: "https://getwavefront.com"
