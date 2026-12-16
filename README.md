@@ -114,9 +114,8 @@ remote (Streamable HTTP) server. A host that only runs local servers can use
 they all use the same name, version and server URL. `claude plugin validate --strict .` and
 `mcp-publisher validate` check the Claude and registry manifests. CI runs all three.
 
-The skill's tool list and rules come from the instructions Wavefront shows on
-[getwavefront.com/docs/mcp](https://getwavefront.com/docs/mcp) (`apps/web/src/docs/agent-prompt.ts`
-in the Wavefront repository). Update them together.
+The skill's tool list and rules match the instructions on
+[getwavefront.com/docs/mcp](https://getwavefront.com/docs/mcp). Update them together.
 
 A release bumps `version` in every manifest and in the skill, adds a CHANGELOG entry, and pushes
 a `v<version>` tag. The tag publishes `server.json` to the MCP Registry.
