@@ -4,7 +4,7 @@ description: Plan, draft, review and publish a website's content with Wavefront,
 license: MIT
 compatibility: Needs Wavefront's MCP server (https://getwavefront.com/mcp, OAuth sign-in) or a Wavefront workspace API key.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   homepage: "https://getwavefront.com"
   mcp-server: "https://getwavefront.com/mcp"
   openclaw: "{\"homepage\":\"https://getwavefront.com\",\"requires\":{\"mcp\":[\"wavefront\"]}}"
@@ -26,7 +26,7 @@ https://getwavefront.com/docs/mcp) instead of guessing at results.
 
 ## Using the tools
 
-Wavefront's tools start with `wavefront_`. Use them for anything about the user's content: the
+Wavefront's tools start with `wavefront_`, except `search` and `fetch`. Use them for anything about the user's content: the
 plan, drafts, reviews, publishing, search data and AI visibility.
 
 Which workspace: if the user hasn't named one, `wavefront_list_workspaces` lists the workspaces
@@ -38,6 +38,8 @@ What the tools cover (each tool's description says when to use it and what it re
 - **Where things stand:** `wavefront_get_overview` shows what is waiting and recent work,
   `wavefront_get_calendar` the planned posts and their drafts, and `wavefront_list_generations`
   and `wavefront_get_generation` each draft's status, questions and versions.
+- **Finding something already made:** `search` lists a workspace's articles, documents and planned
+  posts that match, and `fetch` reads one.
 - **The plan:** `wavefront_get_strategy` reads a strategy section by section.
   `wavefront_message_strategist` asks the strategist to research and change the plan, and
   `wavefront_get_strategist_reply` reads its answer. `wavefront_edit_plan` makes exact changes
@@ -45,12 +47,15 @@ What the tools cover (each tool's description says when to use it and what it re
   documents drafts read, and `wavefront_apply_strategist_proposal` applies moves the strategist
   held for confirmation.
 - **Drafting:** `wavefront_draft_calendar` drafts posts on the calendar, and
-  `wavefront_generate` starts a one-off article, copy or image (`wavefront_get_kinds` lists each
-  kind's input). Drafts run in the background. `wavefront_provide_input` answers a draft's
+  `wavefront_generate` starts a one-off article or copy, and on some connections an image
+  (`wavefront_get_kinds` lists the kinds this connection can start and each one's input).
+  Claude connections can't start an image on its own; an article still gets its images. Drafts run in the background. `wavefront_provide_input` answers a draft's
   questions, and `wavefront_request_revision` asks for a new version from feedback.
 - **Review and publishing:** `wavefront_get_version` reads a version and its checks,
-  `wavefront_approve_version` records a decision, and `wavefront_publish` and
-  `wavefront_schedule_publish` send approved work to a destination.
+  `wavefront_approve_version` records a decision (only when the person checked **Approve
+  content** at sign-in; it is off by default), and `wavefront_publish` and
+  `wavefront_schedule_publish` send approved work to a destination from
+  `wavefront_list_destinations`.
 - **Search and AI data:** `wavefront_get_search_performance`, `wavefront_get_pages_report`,
   `wavefront_get_ai_visibility` and `wavefront_list_suggestions`.
 
@@ -71,6 +76,9 @@ What the tools cover (each tool's description says when to use it and what it re
 - Pass an `idempotency_key` wherever a tool takes one, so a retry never does the work twice.
 - Never invent facts, sources, quotes or search volumes. When a tool returns an error, read
   its Fix line and tell the user what happened instead of retrying blindly.
+- Creating API keys, changing who the owners are, billing and connecting accounts stay with a
+  person in the web app. `wavefront_get_setup_link` gives the page; if that tool isn't listed,
+  send them to Settings in the web app.
 - Never ask for, print or store an API key or token in the chat or in files.
 
 ## Try

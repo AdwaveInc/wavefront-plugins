@@ -1,7 +1,7 @@
 {
   "name": "wavefront",
-  "version": "1.0.0",
-  "description": "Plan, write, check and publish content for your site, and read its search and AI-answer data.",
+  "version": "1.1.0",
+  "description": "Plan, write, check and publish your site's articles, and see how they rank in search and get cited by AI.",
   "mcpServers": {
     "wavefront": {
       "httpUrl": "https://getwavefront.com/mcp"

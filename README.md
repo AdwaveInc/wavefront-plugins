@@ -4,7 +4,8 @@
 site. With this plugin your agent can read the content calendar, ask the strategist to change
 the plan, draft and revise posts, send approved work to your site, and read your Search
 Console, Bing and AI-answer data. Every draft goes through Wavefront's fact and quality checks,
-and the agent asks you before it spends credits, publishes or approves anything.
+and the agent asks you before it spends credits, publishes or approves anything. It can approve
+a draft only if you check **Approve content** when you sign in; that is off by default.
 
 Every host in this repository connects the same remote MCP server and loads the same skill:
 
@@ -114,9 +115,9 @@ remote (Streamable HTTP) server. A host that only runs local servers can use
 they all use the same name, version and server URL. `claude plugin validate --strict .` and
 `mcp-publisher validate` check the Claude and registry manifests. CI runs all three.
 
-The skill's tool list and rules come from the instructions Wavefront shows on
-[getwavefront.com/docs/mcp](https://getwavefront.com/docs/mcp) (`apps/web/src/docs/agent-prompt.ts`
-in the Wavefront repository). Update them together.
+The skill covers what the instructions on
+[getwavefront.com/docs/mcp](https://getwavefront.com/docs/mcp) do, and adds `search`, `fetch` and
+the settings page link. When one changes, check the other.
 
 A release bumps `version` in every manifest and in the skill, adds a CHANGELOG entry, and pushes
 a `v<version>` tag. The tag publishes `server.json` to the MCP Registry.
