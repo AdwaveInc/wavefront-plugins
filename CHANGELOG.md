@@ -4,7 +4,7 @@
 
 - A new description in every manifest and in the MCP Registry.
 - The skill covers `search` and `fetch`, which find and read what a workspace already has, and
-  says which settings a person changes in the web app.
+  says which settings a person changes in the web app and that approving is off by default.
 
 ## 1.0.0
 
