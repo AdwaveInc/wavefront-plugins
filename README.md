@@ -61,6 +61,12 @@ gemini extensions install https://github.com/AdwaveInc/wavefront-plugins
 code --add-mcp '{"name":"wavefront","type":"http","url":"https://getwavefront.com/mcp"}'
 ```
 
+**Kiro**
+
+[![Add to Kiro](https://kiro.dev/images/add-to-kiro.svg)](https://kiro.dev/launch/mcp/add?name=wavefront&config=%7B%22url%22%3A%22https%3A%2F%2Fgetwavefront.com%2Fmcp%22%7D)
+
+Then sign in when Kiro opens the browser page.
+
 **OpenClaw**
 
 ```sh
@@ -84,7 +90,7 @@ and add the skill with `hermes skills tap add AdwaveInc/wavefront-plugins`.
 
 **Any other skill-aware agent**: `npx skills add AdwaveInc/wavefront-plugins`.
 
-**Windsurf, Zed, Cline, Goose, Kiro and other MCP hosts**: add the server URL above as a
+**Windsurf, Zed, Cline, Goose and other MCP hosts**: add the server URL above as a
 remote (Streamable HTTP) server. A host that only runs local servers can use
 `npx -y mcp-remote https://getwavefront.com/mcp`.
 
@@ -123,7 +129,7 @@ A release bumps `version` in every manifest and in the skill, adds a CHANGELOG e
 a `v<version>` tag. The tag publishes `server.json` to the MCP Registry.
 
 Docs: [connect an agent](https://getwavefront.com/docs/mcp) · [help](https://getwavefront.com/help) ·
-[privacy](https://getwavefront.com/privacy) · [terms](https://getwavefront.com/terms) · support@adwave.com
+[privacy](https://getwavefront.com/privacy) · [terms](https://getwavefront.com/terms) · support@getwavefront.com
 
 ## License
 
