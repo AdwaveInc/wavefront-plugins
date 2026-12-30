@@ -13,7 +13,8 @@ permissions:
 jobs:
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubicloud-standard-2
+    # RunsOn (FRONT-1382). Not spot and no retry, so a publish isn't cut off or run twice.
+    runs-on: ${{ format(vars.CI_RUNNER_PROD_SECRETS || 'runs-on={0}/cpu=2/ram=8+16/family=c7a.*+m7a.*+r7a.*/volume=80gb:gp3/spot=false/retry=false', github.run_id) }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4

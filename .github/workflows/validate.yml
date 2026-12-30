@@ -5,9 +5,14 @@ on:
     branches: [main]
   pull_request:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   validate:
-    runs-on: ubicloud-standard-2
+    # RunsOn (FRONT-1382).
+    runs-on: ${{ format(vars.CI_RUNNER_2 || 'runs-on={0}/cpu=2/ram=8+16/family=c7a.*+m7a.*+r7a.*/volume=80gb:gp3', github.run_id) }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
