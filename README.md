@@ -16,8 +16,7 @@ Every host in this repository connects the same remote MCP server and loads the 
 | Without OAuth | `Authorization: Bearer <workspace key>`; an owner creates the key in the web app (Settings → API and MCP) |
 | Registry name | `com.getwavefront/wavefront` on the [official MCP Registry](https://registry.modelcontextprotocol.io) |
 
-This repository holds no keys or secrets. Sign-in opens a browser page. Your plans, drafts and
-data stay in your Wavefront workspace.
+This repository holds no keys or secrets. Sign-in opens a browser page.
 
 ## Install
 
